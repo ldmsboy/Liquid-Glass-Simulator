@@ -1,0 +1,60 @@
+body {
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* Animación del Fondo de Gradiente - Simula el movimiento detrás del vidrio */
+.animated-gradient {
+    background: linear-gradient(135deg, #4c2f73, #a0d4b9, #2b7a78, #5a3f89);
+    background-size: 400% 400%;
+    animation: gradient-shift 15s ease infinite;
+}
+
+@keyframes gradient-shift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Estilos Base del Efecto Liquid Glass */
+#glass-element {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Animación de Morphing */
+.morphing-active:hover {
+    transform: scale(1.02) rotateZ(0.5deg);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+.control-panel {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Estilo para el input de color */
+.color-input {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 32px;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+.color-input::-webkit-color-swatch {
+    border-radius: 8px;
+    border: 2px solid #e5e7eb;
+}
+.color-input::-moz-color-swatch {
+    border-radius: 8px;
+    border: 2px solid #e5e7eb;
+}
